@@ -66,14 +66,17 @@ function header(T) {
     `<text x="36" y="150" font-family="${SANS}" font-weight="700" font-size="92" letter-spacing="-2.5" fill="${T.ink}">Ankit Kumar</text>` +
     sans(T, 40, 204, 28, "I build things that read, reason & render.", T.soft) +
     sans(T, 40, 244, 17, "A DSA prep platform in production, a WebGL portfolio you fly through,", T.muted) +
-    sans(T, 40, 268, 17, "and pull requests to the LLM routers those projects depend on.", T.muted) +
+    sans(T, 40, 268, 17, "and fixes merged into two open-source LLM routers.", T.muted) +
+    `<rect x="40" y="280" width="340" height="30" rx="15" fill="${T.panel}" stroke="${T.ok}"/>` +
+    `<circle cx="60" cy="295" r="5" fill="${T.ok}"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>` +
+    sans(T, 76, 300, 15, "Open to software internships, can start now", T.ink) +
     `<g>${g}</g></svg>\n`;
 }
 
 /* 2. stats: six counted numbers, each digit rolls into place once */
 function stats(T) {
   const H = 170, LH = 56;
-  const items = [[N.problems, "problems"], [N.roles, "job roles"], [N.languages, "languages judged"], [N.platforms, "platforms synced"], [N.prs, "pull requests"], [N.products, "products live"]];
+  const items = [[N.problems, "problems"], [N.roles, "job roles"], [N.languages, "languages run"], [N.judged, "languages judged"], [N.platforms, "platforms synced"], [N.prs, "fixes merged"]];
   let css = REDUCED, g = "", clips = "";
   for (let d = 0; d < 10; d++) css += `@keyframes roll${d}{to{transform:translateY(-${d * LH}px)}}@media (prefers-reduced-motion: reduce){.d${d}{transform:translateY(-${d * LH}px)}}`;
   const cellW = (W - 72) / items.length;
@@ -88,8 +91,8 @@ function stats(T) {
     g += mono(T, x0, 140, 14, label);
     if (i) g += `<line x1="${36 + i * cellW}" y1="62" x2="${36 + i * cellW}" y2="150" stroke="${T.line}"/>`;
   });
-  return svgOpen(H, `${N.problems} problems, ${N.roles} job roles, ${N.languages} languages judged, ${N.platforms} platforms synced, ${N.prs} pull requests, ${N.products} products live.`) +
-    `<style>${css}</style><defs>${clips}</defs>` + frame(T, H, "Counted from the code and from GitHub", "14 Oct 2026") + g + `</svg>\n`;
+  return svgOpen(H, `${N.problems} problems, ${N.roles} job roles, ${N.languages} languages run, ${N.judged} judged, ${N.platforms} platforms synced, ${N.prs} fixes merged.`) +
+    `<style>${css}</style><defs>${clips}</defs>` + frame(T, H, "Counted from the code and from GitHub", "19 Dec 2026") + g + `</svg>\n`;
 }
 
 /* 3. timeline: the road so far, drawn once */
@@ -98,7 +101,7 @@ function timeline(T) {
   const years = [
     { x: 120, year: "2024", lines: ["Joined GitHub"] },
     { x: 470, year: "2025", lines: ["Python and SQL foundations", "First notebooks"] },
-    { x: 820, year: "2026", lines: ["Orbit, an LLM browser agent as a Chrome extension", `${N.prs} pull requests to 9router and OmniRoute`, "DSA Tracker live at dsatracker.tech", "The flight portfolio at anki1kr.me"] },
+    { x: 820, year: "2026", lines: ["Orbit, an LLM browser agent as a Chrome extension", `${N.prs} fixes merged in 9router and OmniRoute`, "DSA Tracker live at dsatracker.tech", "The flight portfolio at anki1kr.me"] },
   ];
   let css = REDUCED + `.rail{stroke-dasharray:1040;stroke-dashoffset:1040;animation:rail 1.8s cubic-bezier(.3,.7,.2,1) .2s forwards}@keyframes rail{to{stroke-dashoffset:0}}`;
   let g = `<line x1="100" y1="${y}" x2="1140" y2="${y}" stroke="${T.line}" stroke-width="2"/><line class="rail" x1="100" y1="${y}" x2="1140" y2="${y}" stroke="${T.accent}" stroke-width="2"/>`;
@@ -110,7 +113,7 @@ function timeline(T) {
       Y.lines.map((l, k) => `<text x="${Y.x - 8}" y="${y + 40 + k * 22}" font-family="${SANS}" font-size="15" fill="${k ? T.muted : T.soft}">${esc(l)}</text>`).join("") + `</g>`;
   });
   css += `@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){.y0,.y1,.y2{opacity:1}.rail{stroke-dashoffset:0}}`;
-  return svgOpen(H, "Timeline: 2024 joined GitHub; 2025 Python and SQL foundations; 2026 Orbit, 31 pull requests, DSA Tracker live, the flight portfolio.") +
+  return svgOpen(H, "Timeline: 2024 joined GitHub; 2025 Python and SQL foundations; 2026 Orbit, 15 fixes merged, DSA Tracker live, the flight portfolio.") +
     `<style>${css}</style>` + frame(T, H, "The road so far") + g + `</svg>\n`;
 }
 
@@ -247,15 +250,32 @@ function prs(T) {
       `<rect x="220" y="${y}" width="${full}" height="28" rx="6" fill="${T.canvas}" stroke="${T.line}"/><rect class="bar" x="220" y="${y}" width="${w.toFixed(0)}" height="28" rx="6" fill="${T.accent}"/>` +
       `<text class="num" x="${220 + w + 14}" y="${y + 20}" font-family="${SANS}" font-weight="700" font-size="18" fill="${T.ink}">${n}</text>`;
   });
-  g += `<text class="num" x="1164" y="120" text-anchor="end" font-family="${SANS}" font-weight="700" font-size="56" fill="${T.ink}">${N.prs}</text>` + mono(T, 1164, 146, 14, "pull requests", 'text-anchor="end"');
-  const chips = ["i18n coverage", "multi-key load balancing", "provider compatibility", "WebSocket bundling"];
+  g += `<text class="num" x="1164" y="120" text-anchor="end" font-family="${SANS}" font-weight="700" font-size="56" fill="${T.ink}">${N.prs}</text>` + mono(T, 1164, 146, 14, "fixes merged", 'text-anchor="end"');
+  const chips = ["search ranking", "provider and sign-in fixes", "cost tracking", "chat timeout"];
   let x = 36;
   chips.forEach((c) => { const w = 20 + c.length * 8.6; g += `<rect x="${x}" y="186" width="${w.toFixed(0)}" height="26" rx="13" fill="${T.canvas}" stroke="${T.line}"/><text x="${x + w / 2}" y="${204}" text-anchor="middle" font-family="${MONO}" font-size="13" fill="${T.soft}">${esc(c)}</text>`; x += w + 10; });
-  return svgOpen(H, `${N.prs} pull requests: 9router ${N.prs9router}, OmniRoute ${N.prsOmniRoute}. Areas: i18n coverage, multi-key load balancing, provider compatibility, WebSocket bundling.`) +
-    `<style>${css}</style>` + frame(T, H, "Pull requests to the LLM routers my projects run on", "github.com, 14 Oct 2026") + g + `</svg>\n`;
+  return svgOpen(H, `${N.prs} fixes merged: 9router ${N.prs9router}, OmniRoute ${N.prsOmniRoute}. Areas: search ranking, provider and sign-in fixes, cost tracking, chat timeout.`) +
+    `<style>${css}</style>` + frame(T, H, "Fixes merged into two open-source LLM routers", "github.com, 19 Dec 2026") + g + `</svg>\n`;
 }
 
-const PANELS = { header, stats, timeline, "two-sum": twoSum, roles, cascade, flight, prs };
+/* 9. wins: the three things a recruiter should not miss */
+function wins(T) {
+  const H = 250, CW = (W - 72) / 3;
+  let css = REDUCED + `.w{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}` +
+    `.u{transform-box:fill-box;transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}`;
+  let g = "";
+  D.wins.forEach(([big, unit, detail], i) => {
+    const x = 36 + i * CW + (i ? 24 : 0), d = (0.25 * i).toFixed(2);
+    g += `<g class="w" style="animation-delay:${d}s">` +
+      sans(T, x, 138, 68, big, T.accent, 'font-weight="700" letter-spacing="-2"') +
+      sans(T, x, 174, 19, unit, T.ink, 'font-weight="600"') +
+      mono(T, x, 222, 13, detail) + `</g>` +
+      `<rect class="u" style="animation-delay:${d}s" x="${x}" y="190" width="${CW - 60}" height="3" rx="1.5" fill="${T.accent}"/>`;
+    if (i) g += `<line x1="${36 + i * CW}" y1="78" x2="${36 + i * CW}" y2="226" stroke="${T.line}"/>`;
+  });
+  return svgOpen(H, D.wins.map((w) => w.join(" ")).join(". ")) + `<style>${css}</style>` + frame(T, H, "Hackathons and open source", "2026") + g + `</svg>\n`;
+}
+const PANELS = { header, wins, stats, timeline, "two-sum": twoSum, roles, cascade, flight, prs };
 for (const [name, fn] of Object.entries(PANELS)) {
   writeFileSync(join(HERE, `${name}.svg`), fn(THEMES.dark));
   writeFileSync(join(HERE, `${name}-light.svg`), fn(THEMES.light));

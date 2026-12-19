@@ -1,41 +1,42 @@
 {
  "numbers": {
-  "problems": 370,
+  "problems": 401,
   "topics": 22,
-  "roles": 30,
+  "roles": 32,
   "languages": 9,
-  "platforms": 6,
-  "prs": 31,
-  "prs9router": 20,
-  "prsOmniRoute": 11,
-  "products": 2
+  "platforms": 4,
+  "prs": 15,
+  "prs9router": 3,
+  "prsOmniRoute": 12,
+  "products": 2,
+  "judged": 4
  },
  "roles": {
   "SDE / Software Engineer": {
    "shown": [
     "Arrays",
     "Strings",
-    "Linked List",
     "Binary Trees",
-    "BST",
     "Graph",
+    "Binary Search",
+    "Two Pointers",
     "Dynamic Programming",
-    "Stack"
+    "Heap"
    ],
    "core": 8
   },
   "Data Engineer": {
    "shown": [
     "Arrays",
+    "Strings",
     "Sorting",
-    "Math",
-    "Matrix",
     "Intervals",
     "Two Pointers",
-    "Graph",
-    "Strings"
+    "Binary Search",
+    "Heap",
+    "Graph"
    ],
-   "core": 7
+   "core": 8
   },
   "ML Engineer": {
    "shown": [
@@ -58,10 +59,27 @@
     "Sliding Window",
     "Recursion",
     "Sorting",
-    "Stack",
-    "Queue"
+    "Binary Trees",
+    "Stack"
    ],
-   "core": 6
+   "core": 7
   }
- }
+ },
+ "wins": [
+  [
+   "Top 11",
+   "of 6,000+ registrations",
+   "SubDeck \u00b7 Corporate Glitch '26, Paytm Noida"
+  ],
+  [
+   "Top 4",
+   "of 520+ teams",
+   "Notice Decoder \u00b7 SETU 2026 \u00b7 team lead"
+  ],
+  [
+   "15",
+   "fixes merged upstream",
+   "OmniRoute 12 \u00b7 9router 3"
+  ]
+ ]
 }
